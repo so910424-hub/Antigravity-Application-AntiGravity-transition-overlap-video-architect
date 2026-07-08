@@ -1,0 +1,427 @@
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Video Architect | Cinematic Engine</title>
+    <meta name="description"
+        content="Professional AI-driven video sequence generator with kinetic typography and seamless transitions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Bebas+Neue&family=Montserrat:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP CDN for direct local execution support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Cinematic Overlays -->
+        <div class="cinematic-overlay grain"></div>
+        <div class="cinematic-overlay vignette"></div>
+
+        <header class="glass-header">
+            <div class="logo-container">
+                <span class="ai-badge">AI</span>
+                <h1>VIDEO ARCHITECT</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="primary-btn"
+                    style="padding: 8px 15px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; border-radius: 8px;">
+                    <span class="icon">☀️</span> <span id="theme-text">Light Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Column 1: Typography Engine (Left) -->
+            <section class="typography-panel glass-panel">
+                <div class="section-title">
+                    <span class="icon">✨</span>
+                    <h2>Typography Engine</h2>
+                </div>
+
+                <div class="input-group">
+                    <div class="section-title">
+                        <span class="icon">📝</span>
+                        <h3>Primary Title</h3>
+                    </div>
+                    <input type="text" id="video-title" placeholder="Enter cinematic title..." value="NEON HORIZON"
+                        style="margin-top: 10px;">
+
+                    <div class="section-title" style="margin-top: 20px;">
+                        <span class="icon">🎨</span>
+                        <h3>Style & Effects</h3>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <div style="flex: 1;">
+                            <label
+                                style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 8px; display: block;">Start
+                                Size</label>
+                            <input type="number" id="start-size" value="30" min="10" max="500" style="padding: 8px;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label
+                                style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 8px; display: block;">End
+                                Size</label>
+                            <input type="number" id="end-size" value="150" min="10" max="500" style="padding: 8px;">
+                        </div>
+                        <div style="flex: 0.8;">
+                            <label
+                                style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 8px; display: block;">Color</label>
+                            <input type="color" id="title-color" value="#00f2ff"
+                                style="padding: 0; height: 35px; cursor: pointer;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-top: 15px;">
+                        <div style="flex: 1; position: relative;">
+                            <label
+                                style="font-weight: 600; color: var(--text-primary); font-size: 1rem; margin-bottom: 8px; display: block;">Font
+                                Family</label>
+                            <div class="glass-select" id="font-select">
+                                <div class="select-trigger">Outfit (Modern)</div>
+                                <div class="select-options hidden">
+                                    <div class="option active" data-value="'Outfit'">Outfit (Modern)</div>
+                                    <div class="option" data-value="'Playfair Display'">Playfair (Elegant)</div>
+                                    <div class="option" data-value="'Bebas Neue'">Bebas Neue (Impact)</div>
+                                    <div class="option" data-value="'Montserrat'">Montserrat (Geometric)</div>
+                                    <div class="option" data-value="'Syncopate'">Syncopate (Future)</div>
+                                    <div class="option" data-value="'Noto Serif KR'">Noto Serif (Classic)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex: 1; position: relative;">
+                            <label
+                                style="font-weight: 600; color: var(--text-primary); font-size: 1rem; margin-bottom: 8px; display: block;">Cinematic
+                                Effect</label>
+                            <div class="glass-select" id="effect-select">
+                                <div class="select-trigger">Neon Glow</div>
+                                <div class="select-options hidden">
+                                    <div class="option active" data-value="neon">Neon Glow</div>
+                                    <div class="option" data-value="glitch">Digital Glitch</div>
+                                    <div class="option" data-value="reveal">Blur Reveal</div>
+                                    <div class="option" data-value="zoom">Cinematic Zoom</div>
+                                    <div class="option" data-value="chromatic">Chromatic Split</div>
+                                    <div class="option" data-value="scanline">CRT Scanline</div>
+                                    <div class="option" data-value="ghost">Ghost Trail</div>
+                                    <div class="option" data-value="minimal">Minimal Fade</div>
+                                    <div class="option" data-value="flicker">Electric Flicker</div>
+                                    <div class="option" data-value="outline">Outline Draw</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="position-control"
+                        style="margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--glass-border);">
+                        <div class="section-title">
+                            <span class="icon">📍</span>
+                            <h3>Title Alignment</h3>
+                        </div>
+                        <div class="pos-grid" style="margin-top: 15px;">
+                            <button class="pos-btn" data-x="0.1" data-y="0.1" title="Top Left"></button>
+                            <button class="pos-btn" data-x="0.5" data-y="0.1" title="Top Center"></button>
+                            <button class="pos-btn" data-x="0.9" data-y="0.1" title="Top Right"></button>
+                            <button class="pos-btn" data-x="0.1" data-y="0.5" title="Middle Left"></button>
+                            <button class="pos-btn active" data-x="0.5" data-y="0.5" title="Middle Center"></button>
+                            <button class="pos-btn" data-x="0.9" data-y="0.5" title="Middle Right"></button>
+                            <button class="pos-btn" data-x="0.1" data-y="0.9" title="Bottom Left"></button>
+                            <button class="pos-btn" data-x="0.5" data-y="0.9" title="Bottom Center"></button>
+                            <button class="pos-btn" data-x="0.9" data-y="0.9" title="Bottom Right"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <span class="icon">🎵</span>
+                    <h2>Audio Architect</h2>
+                </div>
+
+                <div class="audio-config"
+                    style="margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid var(--glass-border);">
+                    <div class="section-title">
+                        <span class="icon">🎼</span>
+                        <h3>Soundscape</h3>
+                    </div>
+                    <div class="mood-selector" style="margin-top: 15px;">
+                        <label
+                            style="font-weight: 600; color: var(--text-primary); font-size: 1rem; margin-bottom: 8px; display: block;">Adaptive
+                            BGM Mood</label>
+                        <div class="mood-chips" style="margin-bottom: 25px;">
+                            <button class="mood-chip active" data-mood="cinematic">Cinematic</button>
+                            <button class="mood-chip" data-mood="ambient">Ambient</button>
+                            <button class="mood-chip" data-mood="pulse">Pulse</button>
+                            <button class="mood-chip" data-mood="cyberpunk">Cyberpunk</button>
+                            <button class="mood-chip" data-mood="lofi">Lo-Fi</button>
+                        </div>
+                    </div>
+
+                    <div class="bgm-manager" style="padding-top: 25px;">
+                        <div class="section-title">
+                            <span class="icon">🎧</span>
+                            <h3>Custom BGM Asset</h3>
+                        </div>
+                        <div id="bgm-drop-zone" class="drop-zone" style="padding: 15px;">
+                            <p>Upload Custom BGM</p>
+                            <input type="file" id="bgm-input" accept="audio/*" style="display: none;">
+                        </div>
+                        <!-- Styled Slot for Uploaded Custom BGM -->
+                        <div id="bgm-info" class="image-slot hidden" style="margin-top: 0; cursor: default;">
+                            <div style="display:flex; align-items:center; justify-content:center;">
+                                <div class="slot-thumb"
+                                    style="display:flex; align-items:center; justify-content:center; background:#333; color:#fff; font-size:0.6rem;">
+                                    BGM</div>
+                            </div>
+                            <div class="slot-info" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                <p id="bgm-filename" style="color:var(--text-primary); font-size:0.75rem;">filename.mp3
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px; justify-content: flex-end;">
+                                <span id="bgm-duration"
+                                    style="font-size: 0.75rem; font-weight: 600; color: var(--accent-color);">00:00</span>
+                                <button id="remove-bgm"
+                                    style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 0.9rem; padding: 0 5px; margin-left: 2px;">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="render-stats" style="margin-top: auto; padding-top: 20px;">
+                    <div class="stat-item">
+                        <span>Resolution</span>
+                        <span>1920 x 1080</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Frame Rate</span>
+                        <span>60 FPS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Transition</span>
+                        <span>AI Morphing</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column 2: Visual Directing & Resource Management (Center) -->
+            <div class="center-column">
+                <section class="preview-panel glass-panel">
+                    <div class="section-title" style="justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="icon">🎬</span>
+                            <h2>Visual Directing</h2>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button id="play-btn" class="mini-play-btn">▶ PLAY</button>
+                            <button id="stop-btn" class="mini-play-btn" style="background: #ff4d4d;">■ STOP</button>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="video-canvas"></canvas>
+                        <div id="intro-label" class="hidden"
+                            style="position:absolute; top:20px; right:20px; background:rgba(0,242,255,0.2); padding:5px 15px; border-radius:20px; font-size:0.7rem; color:var(--accent-color); border:1px solid var(--accent-color);">
+                            CINEMATIC INTRO PLAYING...</div>
+                        <div class="timeline-overlay">
+                            <div class="progress-bar">
+                                <div id="progress-fill"></div>
+                            </div>
+                            <span id="timestamp">00:00 / 00:00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Column 3: Export Hub (Moved below Preview) -->
+                <!-- Column 3: Export Hub (Moved below Preview) -->
+                <section class="export-panel glass-panel"
+                    style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px;">
+                    <div class="section-title" style="margin-bottom: 15px;">
+                        <span class="icon">🚀</span>
+                        <h2>Export Hub</h2>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; flex: 1; min-height: 0;">
+                        <!-- Left Col: Settings -->
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                            <div class="export-options">
+                                <div class="section-title" style="margin-bottom: 10px;">
+                                    <span class="icon">⏱️</span>
+                                    <h3 style="font-size: 0.85rem;">Transition Time (sec)</h3>
+                                </div>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="number" id="global-transition-duration" value="3" min="0" step="0.1"
+                                        style="flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 8px; padding: 8px 12px; color: white; font-family: inherit;">
+                                    <div
+                                        style="flex: 1; background: rgba(0, 242, 255, 0.05); padding: 8px; border-radius: 8px; border: 1px solid rgba(0, 242, 255, 0.1); text-align: center;">
+                                        <span
+                                            style="font-size: 0.7rem; color: var(--text-secondary); display: block;">Total
+                                            Time</span>
+                                        <strong id="estimated-total-duration"
+                                            style="display: block; font-size: 0.95rem; color: var(--accent-color); margin-top: 2px;">00:00</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="export-options">
+                                <div class="section-title" style="margin-bottom: 10px;">
+                                    <span class="icon">⚙️</span>
+                                    <h3 style="font-size: 0.85rem;">Format Settings</h3>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <div class="glass-select" id="format-select" style="flex: 1; margin-bottom: 0;">
+                                        <div class="select-trigger" style="padding: 8px 12px;">MP4 (H.264)</div>
+                                        <div class="select-options hidden">
+                                            <div class="option active" data-value="video/mp4">MP4 (H.264)</div>
+                                            <div class="option" data-value="video/webm">WebM (VP9)</div>
+                                        </div>
+                                    </div>
+                                    <div class="glass-select" id="quality-select" style="flex: 1;">
+                                        <div class="select-trigger" style="padding: 8px 12px;">High (10M)</div>
+                                        <div class="select-options hidden">
+                                            <div class="option active" data-value="10000000">High (10Mbps)</div>
+                                            <div class="option" data-value="5000000">Medium (5Mbps)</div>
+                                            <div class="option" data-value="2000000">Low (2Mbps)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Action & History -->
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                            <div class="export-action" style="margin-top: 0;">
+                                <button id="download-btn" class="primary-btn"
+                                    style="width: 100%; height: 50px; font-size: 1rem;">
+                                    GENERATE & DOWNLOAD
+                                </button>
+                                <p
+                                    style="text-align: center; font-size: 0.7rem; color: var(--text-secondary); margin-top: 8px;">
+                                    Estimated File Size: ~24.5 MB
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Column 3: Resource Management (Right) -->
+            <section class="control-panel glass-panel">
+                <div class="section-title">
+                    <span class="icon">📦</span>
+                    <h2>Resource Management</h2>
+                </div>
+
+                <div class="resource-layout"
+                    style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px; flex: 1; min-height: 0;">
+                    <!-- Top Section: Intro & Outro (Stacked vertically) -->
+                    <div class="resource-side-col" style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Intro Manager -->
+                        <div class="intro-manager"
+                            style="padding: 15px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid var(--glass-border);">
+                            <div class="section-title" style="margin-bottom: 12px;">
+                                <span class="icon">🎭</span>
+                                <h3 style="font-size: 0.9rem;">Intro</h3>
+                            </div>
+                            <div id="intro-drop-zone" class="drop-zone" style="padding: 15px; margin-bottom: 0;">
+                                <p style="font-size: 0.75rem; margin-bottom: 0;">Upload Intro</p>
+                                <input type="file" id="intro-input" accept="image/*,video/*" style="display: none;">
+                            </div>
+                            <!-- Styled Slot for Uploaded Intro -->
+                            <div id="intro-info" class="image-slot hidden" style="margin-top: 0; cursor: default;">
+                                <div id="intro-thumb-container"
+                                    style="display:flex; align-items:center; justify-content:center;">
+                                    <div class="slot-thumb"
+                                        style="display:flex; align-items:center; justify-content:center; background:#333; color:#fff; font-size:0.5rem;">
+                                        INTRO</div>
+                                </div>
+                                <div class="slot-info"
+                                    style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                    <p id="intro-filename" style="color:var(--text-primary); font-size:0.75rem;">
+                                        intro_bg.mp4</p>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="number" id="intro-duration-input" step="0.1" value="10.0"
+                                        class="slot-duration">
+                                    <span style="font-size: 0.6rem; color: var(--text-secondary);">s</span>
+                                    <button id="remove-intro-bg"
+                                        style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 0.9rem; padding: 0 5px;">✕</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Outro Manager -->
+                        <div class="outro-bg-manager"
+                            style="padding: 15px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid var(--glass-border);">
+                            <div class="section-title" style="margin-bottom: 12px;">
+                                <span class="icon">🖼️</span>
+                                <h3 style="font-size: 0.9rem;">Outro</h3>
+                            </div>
+                            <div id="outro-bg-drop-zone" class="drop-zone" style="padding: 15px; margin-bottom: 0;">
+                                <p style="font-size: 0.75rem; margin-bottom: 0;">Upload Outro</p>
+                                <input type="file" id="outro-bg-input" accept="image/*,video/*" style="display: none;">
+                            </div>
+                            <!-- Styled Slot for Uploaded Outro -->
+                            <div id="outro-bg-info" class="image-slot hidden" style="margin-top: 0; cursor: default;">
+                                <div id="outro-thumb-container"
+                                    style="display:flex; align-items:center; justify-content:center;">
+                                    <div class="slot-thumb"
+                                        style="display:flex; align-items:center; justify-content:center; background:#333; color:#fff; font-size:0.5rem;">
+                                        OUTRO</div>
+                                </div>
+                                <div class="slot-info"
+                                    style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                    <p id="outro-bg-filename" style="color:var(--text-primary); font-size:0.75rem;">
+                                        outro_bg.jpg</p>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="number" id="outro-duration-input" step="0.1" value="5.0"
+                                        class="slot-duration">
+                                    <span style="font-size: 0.6rem; color: var(--text-secondary);">s</span>
+                                    <button id="remove-outro-bg"
+                                        style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 0.9rem; padding: 0 5px;">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Section: Main Body -->
+                    <div class="resource-main-col"
+                        style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
+                        <div class="image-sequence-manager"
+                            style="height: 100%; display: flex; flex-direction: column; min-height: 0; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid var(--glass-border);">
+                            <div class="section-title" style="margin-bottom: 15px;">
+                                <span class="icon">🎞️</span>
+                                <h3 style="font-size: 0.9rem;">Main Body</h3>
+                            </div>
+                            <div id="drop-zone" class="drop-zone"
+                                style="padding: 20px; flex: 0 0 auto; border-style: dashed; margin-bottom: 15px;">
+                                <p style="font-size: 0.85rem; margin-bottom: 0;">Drag & Drop Main Content</p>
+                                <span style="font-size: 0.7rem;">or click to browse</span>
+                                <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.mp4"
+                                    style="display: none;">
+                            </div>
+
+                            <div id="image-slots" class="image-slots" style="flex: 1; min-height: 0;">
+                                <!-- Image slots will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="render-overlay" class="hidden">
+            <div class="render-modal glass-panel">
+                <h3>Rendering Sequence...</h3>
+                <div class="render-progress">
+                    <div id="render-fill"></div>
+                </div>
+                <p id="render-message">Processing Pixel Morphing...</p>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
